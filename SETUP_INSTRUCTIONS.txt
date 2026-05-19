@@ -1,0 +1,78 @@
+# Lawn Monitor Setup Instructions
+
+## What You Have
+A Python app that:
+- Receives a photo you text to your Twilio number
+- Analyzes your Bermuda grass using Claude AI
+- Texts you back with lawn care instructions
+
+---
+
+## Step 1: Put the files on GitHub (free)
+
+1. Go to github.com and create a free account
+2. Click "New repository"
+3. Name it: lawn-monitor
+4. Make it Public
+5. Click "Create repository"
+6. Upload these 3 files: app.py, requirements.txt, Procfile
+
+---
+
+## Step 2: Deploy on Render (free)
+
+1. Go to render.com and sign up with your GitHub account
+2. Click "New" → "Web Service"
+3. Connect your lawn-monitor GitHub repo
+4. Settings:
+   - Name: lawn-monitor
+   - Runtime: Python 3
+   - Build Command: pip install -r requirements.txt
+   - Start Command: gunicorn app:app
+5. Click "Advanced" → "Add Environment Variables" and add these 4:
+
+   ANTHROPIC_API_KEY = (your sk-ant-... key)
+   TWILIO_ACCOUNT_SID = AC8b858588173ba0deda3332eb5ed085ea
+   TWILIO_AUTH_TOKEN = (your Twilio auth token)
+   TWILIO_PHONE_NUMBER = +18554912829
+
+6. Click "Create Web Service"
+7. Wait 2-3 minutes for it to deploy
+8. Copy your Render URL (looks like: https://lawn-monitor-xxxx.onrender.com)
+
+---
+
+## Step 3: Connect Twilio to your app
+
+1. Go to twilio.com → Phone Numbers → Manage → Active Numbers
+2. Click your Twilio number (+18554912829)
+3. Scroll to "Messaging Configuration"
+4. Under "A message comes in" paste your Render URL + /sms
+   Example: https://lawn-monitor-xxxx.onrender.com/sms
+5. Click Save
+
+---
+
+## Step 4: Test it!
+
+1. Open your phone's Messages app
+2. Text a photo of your lawn to +18554912829
+3. Wait 15-20 seconds
+4. Receive your Bermuda grass analysis!
+
+---
+
+## Every Morning Routine
+
+1. Open Wyze app
+2. Take a screenshot of your lawn camera view
+3. Text the screenshot to +18554912829
+4. Get your lawn instructions for the day
+
+---
+
+## Cost
+- Render hosting: FREE
+- Twilio texts: ~$0.01 per message (trial credit covers ~100 texts)
+- Claude analysis: ~$0.01 per photo
+- Total per day: about 2 cents
